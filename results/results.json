@@ -1,0 +1,131 @@
+{
+  "dataset": "StatLib California housing (Pace and Barry 1997), 1990 Census block groups",
+  "n_rows": 20640,
+  "share_of_values_at_cap_500001": 0.0468,
+  "target": "median house value in USD (capped at 500001 in the data)",
+  "protocol": "5-fold CV, once with random folds and once with 1 degree x 1 degree geographic blocks held out; fixed hyperparameters; importance = increase in MAE (USD) when a feature is shuffled in the held-out fold",
+  "models": {
+    "random_kfold": {
+      "linear_regression": {
+        "mae_usd": {
+          "mean": 52134,
+          "std_over_folds": 395
+        },
+        "rmse_usd": {
+          "mean": 71230,
+          "std_over_folds": 1401
+        },
+        "r2": {
+          "mean": 0.6189,
+          "std_over_folds": 0.0089
+        }
+      },
+      "random_forest": {
+        "mae_usd": {
+          "mean": 32990,
+          "std_over_folds": 419
+        },
+        "rmse_usd": {
+          "mean": 50358,
+          "std_over_folds": 1183
+        },
+        "r2": {
+          "mean": 0.8095,
+          "std_over_folds": 0.0068
+        }
+      },
+      "hist_gradient_boosting": {
+        "mae_usd": {
+          "mean": 29960,
+          "std_over_folds": 549
+        },
+        "rmse_usd": {
+          "mean": 45369,
+          "std_over_folds": 1146
+        },
+        "r2": {
+          "mean": 0.8454,
+          "std_over_folds": 0.0061
+        }
+      }
+    },
+    "spatial_block_kfold": {
+      "linear_regression": {
+        "mae_usd": {
+          "mean": 55500,
+          "std_over_folds": 6571
+        },
+        "rmse_usd": {
+          "mean": 74193,
+          "std_over_folds": 11756
+        },
+        "r2": {
+          "mean": 0.5341,
+          "std_over_folds": 0.0609
+        }
+      },
+      "random_forest": {
+        "mae_usd": {
+          "mean": 51522,
+          "std_over_folds": 8609
+        },
+        "rmse_usd": {
+          "mean": 69970,
+          "std_over_folds": 11143
+        },
+        "r2": {
+          "mean": 0.5746,
+          "std_over_folds": 0.1133
+        }
+      },
+      "hist_gradient_boosting": {
+        "mae_usd": {
+          "mean": 48644,
+          "std_over_folds": 6674
+        },
+        "rmse_usd": {
+          "mean": 66672,
+          "std_over_folds": 8628
+        },
+        "r2": {
+          "mean": 0.6129,
+          "std_over_folds": 0.0967
+        }
+      }
+    }
+  },
+  "interval_80pct": {
+    "random_kfold": {
+      "coverage_mean": 0.7351,
+      "coverage_std_over_folds": 0.0083,
+      "mean_width_usd": 93677
+    },
+    "spatial_block_kfold": {
+      "coverage_mean": 0.5992,
+      "coverage_std_over_folds": 0.0727,
+      "mean_width_usd": 110897
+    }
+  },
+  "permutation_importance_hgb": {
+    "random_kfold": {
+      "lat": 63260,
+      "lon": 55928,
+      "income": 31721,
+      "people_per_household": 12892,
+      "rooms_per_household": 5033,
+      "age": 3535,
+      "bedroom_ratio": 3222,
+      "households": 756
+    },
+    "spatial_block_kfold": {
+      "lat": 27060,
+      "income": 24769,
+      "lon": 22607,
+      "people_per_household": 9839,
+      "rooms_per_household": 3367,
+      "bedroom_ratio": 2352,
+      "age": 2282,
+      "households": 454
+    }
+  }
+}
